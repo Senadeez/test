@@ -1,0 +1,409 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url("background2.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Title */
+#titleLabel {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid transparent;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+#panels-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* Panels */
+#firstPanel, #secondPanel {
+    width: calc(50% - 10px);
+    min-width: 300px;
+    height: 500px;
+    background: transparent;
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    border: none;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 400px;
+}
+
+#tablePanel {
+    width: 100%;
+    max-width: 1400px;
+    background: transparent;
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    border: none;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+/* Input Container */
+#inputContainer {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+#originInput, #destinationInput {
+    padding: 15px 40px;
+    background:transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    color: #333;
+    width: 100%;
+    height: 60px;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+#comboBoxPanel {
+    margin-bottom: 15px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    padding: 0;
+    background: transparent;
+}
+
+label {
+    display: inline-block;
+    width: 120px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 3px;
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+input, select {
+    padding: 10px 15px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 25px;
+    transition: all 0.2s;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ebebeb;
+}
+
+#VehicleSelect {
+    background-color: transparent;
+    cursor: pointer;
+    margin-bottom: 5px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+select option {
+    background-color: #3b3b3b;
+    color: #fff;
+}
+
+/* Vehicle Info */
+#vehicleInfo {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 10px 15px;
+    font-size: 20px;
+    border-radius: 5px;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    margin: 15px 0;
+    font-style: italic;
+    color: #000;
+    height: 60px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    align-content: center;
+}
+
+/* Buttons */
+button {
+    background-image: linear-gradient(to right, #007991, #78ffd6);
+    color: #333;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 40px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+button:hover {
+    background-image: linear-gradient(to right, #006379, #5dd1a8);
+    transform: translateY(-1px);
+}
+
+#submitBtn {
+    background-image: linear-gradient(to right, #007991, #78ffd6);
+}
+
+#submitBtn:hover {
+    background-image: linear-gradient(to right, #006379, #5dd1a8);
+    transform: translateY(-1px);
+}
+
+#addTripBtn {
+    background-image: linear-gradient(to right, #007991, #78ffd6);
+    margin-top: 20px;
+}
+
+#addTripBtn:hover {
+    background-image: linear-gradient(to right, #006379, #5dd1a8);
+    transform: translateY(-1px);
+}
+
+/* Second Panel Labels */
+#tollCostLabel, #fuelCostLabel, #totalCostLabel {
+    display: block;
+    width: auto;
+    font-size: 18px;
+    color: #000;
+    margin-left: 5px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#detailLabel {
+    margin-top: 0;
+    display: block;
+    width: auto;
+    font-size: 18px;
+    color: #000;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+/* Result Paragraphs */
+#tollCostResult, #fuelCostResult, #totalCostResult {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    min-height: 50px;
+    color: #000;
+    flex-shrink: 0;
+}
+
+#routePath {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    height: 55px;
+    overflow-y: auto;
+    color: #000;
+    flex-shrink: 0;
+}
+
+/* Table Styles */
+#tripTable {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    margin-top: 10px;
+    table-layout: fixed;
+}
+
+#tripTable thead {
+    background-color: rgba(0, 0, 0, 0.1);
+    color: #000;
+}
+
+#tripTable th {
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    width: auto;
+}
+
+#tripTable tbody tr {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#tripTable tbody tr:hover {
+    background-color: transparent;
+    backdrop-filter: blur(80px);
+}
+
+#tripTable td {
+    padding: 15px;
+    color: #555;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+#finalButtons {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#clearTableBtn, #saveTableBtn {
+    width: 140px;
+    height: 40px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#clearTableBtn {
+    margin-left: 0;
+}
+#saveTableBtn {
+    margin-right: 0;
+}
+
+
+#finalButtons > div {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 35px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+    #panels-container {
+        flex-wrap: wrap;
+    }
+
+    #firstPanel, #secondPanel {
+        width: 100%;
+        height: auto;
+        min-height: 400px;
+    }
+
+    #routePath {
+        height: 120px;
+    }
+
+    #finalButtons {
+    width: 100%;
+  }
+  
+  #clearTableBtn,
+  #saveTableBtn {
+    width: 260px;
+    height: 38px;
+    font-size: 13px;
+  }
+  
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .panels-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #firstPanel, #secondPanel {
+        width: 100%;
+        height: auto;
+        min-height: 400px;
+    }
+
+    #routePath, #vehicleInfo {
+        max-height: 100px;
+    }
+
+    #tablePanel {
+        padding: 20px;
+    }
+    
+    input, select {
+        width: 100%;
+    }
+    
+    label {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    #tripTable {
+        min-width: 900px;
+    }
+
+     #finalButtons {
+    max-width: 100%;
+    gap: 6px;
+  }
+  
+  #clearTableBtn,
+  #saveTableBtn {
+    width: 120px;
+    height: 36px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  #clearTableBtn {
+    margin-right: 6px;
+  }
+  
+  #saveTableBtn {
+    margin-left: 6px;
+  }
+
+}

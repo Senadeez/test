@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>litusa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <label id="titleLabel">Litusa Transportation Estimator</label>
+    <div id="panels-container">
+        <div id="firstPanel">
+            <div id="inputContainer">
+                <label id="originLabel">Origin:</label><br>
+                <input id="originInput" placeholder="e.g., Surabaya">
+                <br>
+                <label id="destinationLabel">Destination:</label><br>
+                <input id="destinationInput" placeholder="e.g., Prambanan">
+                <br>
+            </div>
+            <div id="comboBoxPanel">
+                <label id="vehicleLabel">Vehicle Type:</label>
+                <select id="vehicleSelect">
+                    <option value="" disabled selected>Select your vehicle</option>
+                    <option value="Blind Van">Blind Van</option>
+                    <option value="Box Truck">Box Truck</option>
+                    <option value="FUSO">FUSO</option>
+                </select>
+                <p id="vehicleInfo"></p>
+            </div>
+            <button id="submitBtn">Calculate Cost</button>
+        </div>
+
+        <div id="secondPanel">
+            <label id="detailLabel">Route Details:</label>
+            <p id="routePath"></p>
+            <label id="tollCostLabel">Toll Cost:</label>
+            <p id="tollCostResult"></p>
+            <label id="fuelCostLabel">Fuel Cost:</label>
+            <p id="fuelCostResult"></p>
+            <label id="totalCostLabel">Total Cost:</label>
+            <p id="totalCostResult"></p>
+            <button id="addTripBtn">Add Trip</button>
+        </div>
+    </div>
+    <br>
+    <div id="tablePanel">
+        <table id="tripTable">
+            <thead>
+                <tr>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Vehicle Type</th>
+                    <th>Toll Cost</th>
+                    <th>Fuel Cost</th>
+                    <th>Driver Salary</th>
+                    <th>Total Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+        <div id="finalButtons">
+            <div>
+                <button id="clearTableBtn">Clear Table</button>
+                <button id="saveTableBtn">Save Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- jsPDF autoTable plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <script type="module" src="index.js"></script>
+</body>
+</html>
